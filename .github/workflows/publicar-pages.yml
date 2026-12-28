@@ -1,0 +1,34 @@
+name: Publicar Bicentenario Vivo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify and extract validated public package
+        run: |
+          echo "3eb81fd4b43ea84a070e3d72f3261135dfafc3384f10ad43f2a4ad597e807222  bicentenario-vivo-publico.zip" | sha256sum -c -
+          unzip -q bicentenario-vivo-publico.zip -d _site
+          test -f _site/index.html
+          test "$(find _site -type f | wc -l)" -eq 26
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
