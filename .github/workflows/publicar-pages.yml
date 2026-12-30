@@ -22,10 +22,10 @@ jobs:
           persist-credentials: false
       - name: Verify and extract validated public package
         run: |
-          echo "3eb81fd4b43ea84a070e3d72f3261135dfafc3384f10ad43f2a4ad597e807222  bicentenario-vivo-publico.zip" | sha256sum -c -
+          echo "428a3a7db5976e7a9fcd9e28e44c171d63a3a100fa45f54d7585c8647dc9cd8b  bicentenario-vivo-publico.zip" | sha256sum -c -
           unzip -q bicentenario-vivo-publico.zip -d _site
           test -f _site/index.html
-          test "$(find _site -type f | wc -l)" -eq 26
+          test "$(find _site -type f | wc -l)" -eq 31
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
